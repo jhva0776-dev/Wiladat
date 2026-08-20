@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#021c11">
+    
+    <!-- 
+    ======================================================================
+    OPEN GRAPH METADATA
+    Note: Dynamic social preview images usually require server-side/static 
+    hosting support and cannot reliably be changed by client-side JS alone.
+    ====================================================================== 
+    -->
+    <title>عید میلاد النبی ﷺ مبارک 2026 🌙</title>
+    <meta name="description" content="محبت اور دعاؤں کے ساتھ عید میلاد النبی ﷺ کی خوبصورت ذاتی مبارکباد۔">
+    <meta property="og:title" content="عید میلاد النبی ﷺ مبارک 2026 🌙">
+    <meta property="og:description" content="محبت اور دعاؤں کے ساتھ عید میلاد النبی ﷺ کی خوبصورت ذاتی مبارکباد۔">
+    
+    <!-- Google Fonts for Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           CSS VARIABLES & RESET
+           ========================================================================== */
+        :root {
+            --clr-bg-dark: #02120b;
+            --clr-emerald: #062b18;
+            --clr-emerald-light: #0b4528;
+            --clr-gold: #d4af37;
+            --clr-gold-light: #f9e596;
+            --clr-gold-dark: #aa8529;
+            --clr-text-light: #e8f0eb;
+            
+            --font-arabic: 'Amiri', serif;
+            --font-urdu: 'Noto Nastaliq Urdu', serif;
+            
+            --glass-bg: rgba(6, 43, 24, 0.45);
+            --glass-border: rgba(212, 175, 55, 0.25);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--clr-bg-dark);
+            background-image: radial-gradient(circle at 50% 10%, var(--clr-emerald) 0%, var(--clr-bg-dark) 85%);
+            color: var(--clr-text-light);
+            font-family: var(--font-urdu);
+            overflow-x: hidden;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            flex-direction: column;
+            line-height: 2;
+        }
+
+        /* Accessibility: Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* ==========================================================================
+           BACKGROUND & CINEMATIC ELEMENTS
+           ========================================================================== */
+        .background-container {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        /* Subtle Geometric Pattern Overlay */
+        .pattern-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0l20 20-20 20L0 20z' stroke='%23d4af37' stroke-width='0.5' fill='none' opacity='0.05'/%3E%3C/svg%3E");
+            opacity: 0.3;
+            animation: rotatePattern 120s linear infinite;
+        }
+
+        /* Stars */
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite alternate ease-in-out;
+            opacity: 0;
+        }
+
+        /* Particles */
+        .particle {
+            position: absolute;
+            background: var(--clr-gold-light);
+            border-radius: 50%;
+            opacity: 0;
+            box-shadow: 0 0 8px var(--clr-gold);
+            animation: floatUp 8s infinite linear;
+        }
+
+        /* Light Rays */
+        .light-rays {
+            position: absolute;
+            bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 100%; height: 60%;
+            background: radial-gradient(ellipse at bottom, rgba(212,175,55,0.15) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        /* Mosque Silhouette */
+        .mosque-bg {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: auto;
+            max-height: 40vh;
+            opacity: 0;
+            filter: drop-shadow(0 -5px 25px rgba(212, 175, 55, 0.2));
+            transition: opacity 3s ease, transform 3s ease;
+            transform: translateY(20px);
+        }
+
+        /* Moon */
+        .moon {
+            position: absolute;
+            top: 8%;
+            left: 10%; /* RTL so left is visually right or top corner */
+            width: 70px;
+            height: 70px;
+            opacity: 0;
+            transition: opacity 2s ease;
+            animation: pulseGlow 4s infinite alternate ease-in-out;
+        }
+
+        /* ==========================================================================
+           UI COMPONENTS & GLASSMORPHISM
+           ========================================================================== */
+        .app-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            padding: env(safe-area-inset-top) 20px env(safe-area-inset-bottom) 20px;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .screen.active {
+            display: flex;
+            animation: fadeInScreen 0.8s ease forwards;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 35px 25px;
+            box-shadow: var(--glass-shadow);
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3, .gold-text {
+            color: var(--clr-gold);
+            font-weight: 700;
+        }
+
+        .font-arabic { font-family: var(--font-arabic); }
+        
+        .title { font-size: 1.8rem; margin-bottom: 10px; line-height: 2.2; }
+        .subtitle { font-size: 1rem; opacity: 0.9; margin-bottom: 30px; line-height: 2; }
+        
+        /* Inputs */
+        .input-group {
+            width: 100%;
+            margin-bottom: 25px;
+            text-align: right;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--clr-gold-light);
+            font-size: 1.1rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--clr-white);
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-family: var(--font-urdu);
+            transition: all 0.3s ease;
+            text-align: right;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--clr-gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4), inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        input::placeholder { color: rgba(232, 240, 235, 0.4); }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-family: var(--font-urdu);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s, background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            text-decoration: none;
+        }
+
+        .btn:active { transform: scale(0.97); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--clr-gold), var(--clr-gold-dark));
+            color: #02120b;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+            font-weight: bold;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--clr-gold-light);
+            border: 1px solid var(--clr-gold);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Audio Control */
+        .audio-ctrl {
+            position: fixed;
+            top: env(safe-area-inset-top, 20px);
+            right: 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            width: 44px; height: 44px;
+            display: none; /* hidden until greeting */
+            align-items: center; justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+        .audio-ctrl:hover { transform: scale(1.1); }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.85);
+            color: var(--clr-gold-light);
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-family: var(--font-urdu);
+            transition: bottom 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+            border: 1px solid var(--clr-gold);
+            white-space: nowrap;
+        }
+        .toast.show { bottom: env(safe-area-inset-bottom, 40px); }
+
+        /* ==========================================================================
+           CINEMATIC ANIMATION STAGES (Receiver Flow)
+           ========================================================================== */
+        .anim-element {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .anim-element.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .shimmer {
+            background: linear-gradient(90deg, var(--clr-gold) 0%, #fff 50%, var(--clr-gold) 100%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+        }
+
+        /* Specific typography sizes for greeting */
+        #reveal-calligraphy { font-size: 2.8rem; margin-bottom: 30px; line-height: 1.5; text-shadow: 0 0 20px rgba(212,175,55,0.5); }
+        #reveal-sender { font-size: 2.5rem; margin-bottom: -5px; }
+        #reveal-ki-taraf-se { font-size: 1.2rem; color: var(--clr-gold-light); margin-bottom: 25px; opacity: 0.8; }
+        #reveal-msg-1, #reveal-msg-2 { font-size: 1.4rem; color: var(--clr-text-light); line-height: 2; margin-bottom: 5px; }
+        #reveal-msg-3 { font-size: 1.8rem; color: var(--clr-gold); margin-top: 5px; margin-bottom: 30px; font-weight: bold; }
+        #reveal-dua { font-size: 1.1rem; line-height: 2.2; color: var(--clr-gold-light); padding-top: 20px; border-top: 1px solid var(--glass-border); margin-bottom: 20px;}
+        #reveal-footer { font-size: 1rem; opacity: 0.7; }
+        
+        .greeting-actions { margin-top: 30px; width: 100%; display: none; opacity: 0; transition: opacity 1s; }
+        .greeting-actions.visible { display: block; opacity: 1; }
+
+        /* ==========================================================================
+           KEYFRAMES
+           ========================================================================== */
+        @keyframes fadeInScreen {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes twinkle {
+            from { opacity: 0.1; transform: scale(0.8); }
+            to { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        @keyframes pulseGlow {
+            from { filter: drop-shadow(0 0 10px rgba(212,175,55,0.4)); }
+            to { filter: drop-shadow(0 0 25px rgba(212,175,55,0.8)); }
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 0; transform: translateY(0) scale(0.5); }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-100vh) scale(1.2); }
+        }
+
+        @keyframes rotatePattern {
+            from { transform: rotate(0deg) scale(2); }
+            to { transform: rotate(360deg) scale(2); }
+        }
+        
+        @keyframes shimmer { to { background-position: 200% center; } }
+    </style>
+</head>
+<body>
+
+    <!-- 
+    ======================================================================
+    AUDIO SYSTEM - IMPORTANT INSTRUCTIONS FOR DEVELOPER
+    ======================================================================
+    Place the user's chosen Eid/Milad audio file in the same folder as this index.html.
+    Rename the audio file exactly to: milad-song.mp3
+    
+    Folder structure must be:
+    /index.html
+    /milad-song.mp3
+    ====================================================================== 
+    -->
+    <audio id="miladAudio" src="milad-song.mp3" preload="auto" loop></audio>
+
+    <div class="audio-ctrl" id="audio-btn" aria-label="Toggle Audio" onclick="toggleAudio()">
+        🔊
+    </div>
+
+    <!-- Background Elements -->
+    <div class="background-container" id="bg-container">
+        <div class="pattern-overlay"></div>
+        <div class="light-rays" id="bg-light"></div>
+        
+        <!-- Moon -->
+        <svg class="moon" id="bg-moon" viewBox="0 0 100 100">
+            <path d="M 60 10 A 40 40 0 1 0 90 60 A 30 30 0 1 1 60 10 Z" fill="#d4af37" opacity="0.9" />
+        </svg>
+
+        <!-- Mosque Silhouette -->
+        <svg class="mosque-bg" id="bg-mosque" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice">
+            <path d="M 0 300 L 800 300 L 800 250 L 780 250 L 780 170 L 775 150 L 770 170 L 770 250 L 650 250 Q 600 120 550 250 L 450 250 Q 400 30 350 250 L 250 250 Q 200 120 150 250 L 30 250 L 30 170 L 25 150 L 20 170 L 20 250 L 0 250 Z" fill="#03170e" />
+            <!-- Glowing Accents -->
+            <path d="M 450 250 Q 400 40 350 250 Z" fill="none" stroke="#d4af37" stroke-width="2" opacity="0.3"/>
+            <path d="M 650 250 Q 600 130 550 250 Z" fill="none" stroke="#d4af37" stroke-width="1.5" opacity="0.2"/>
+            <path d="M 250 250 Q 200 130 150 250 Z" fill="none" stroke="#d4af37" stroke-width="1.5" opacity="0.2"/>
+            <!-- Tiny windows -->
+            <circle cx="400" cy="150" r="3" fill="#d4af37" opacity="0.5"/>
+            <circle cx="200" cy="200" r="2" fill="#d4af37" opacity="0.5"/>
+            <circle cx="600" cy="200" r="2" fill="#d4af37" opacity="0.5"/>
+        </svg>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+
+        <!-- =========================================================
+             SCREEN 1: CREATOR FORM
+             ========================================================= -->
+        <div id="screen-creator" class="screen">
+            <div class="glass-card">
+                <h1 class="title font-arabic" style="font-size: 2.2rem; margin-bottom: 5px;">عید میلاد النبی ﷺ</h1>
+                <p class="subtitle">اپنی خاص مبارکباد تیار کریں اور اپنے دوستوں تک یہ خوبصورت پیغام پہنچائیں۔</p>
+
+                <div class="input-group">
+                    <label for="senderName">آپ کا نام</label>
+                    <input type="text" id="senderName" placeholder="اپنا نام یہاں لکھیں" maxlength="35" autocomplete="off">
+                </div>
+
+                <button class="btn btn-primary" onclick="generateGreeting()">
+                    ✨ اپنی مبارکباد تیار کریں ✨
+                </button>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             SCREEN 2: PREVIEW / SHARE
+             ========================================================= -->
+        <div id="screen-preview" class="screen">
+            <div class="glass-card">
+                <h2 class="title" style="font-size: 1.8rem; color: #fff;">آپ کی مبارکباد تیار ہے ❤️</h2>
+                <h3 id="preview-sender" class="shimmer" style="font-size: 1.8rem; margin: 20px 0;"></h3>
+                
+                <p style="font-size: 1rem; color: var(--clr-gold-light); margin-bottom: 25px;">
+                    اس لنک کو کاپی کریں یا سیدھا واٹس ایپ پر اپنے دوستوں کو بھیجیں۔
+                </p>
+
+                <button class="btn btn-whatsapp" onclick="shareWhatsApp()">
+                    💚 واٹس ایپ پر بھیجیں
+                </button>
+                
+                <button class="btn btn-secondary" onclick="copyShareLink()">
+                    🔗 لنک کاپی کریں
+                </button>
+
+                <button class="btn btn-secondary" style="border:none; margin-top:10px; font-size: 1rem;" onclick="startCinematicReceiver(true)">
+                    👁️ مبارکباد دیکھیں
+                </button>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             SCREEN 3: AUTOPLAY FALLBACK (Receiver Flow)
+             ========================================================= -->
+        <div id="screen-fallback" class="screen">
+            <div style="margin-top: 20vh; text-align: center;">
+                <svg width="60" height="60" viewBox="0 0 100 100" style="margin-bottom:20px">
+                    <path d="M 60 10 A 40 40 0 1 0 90 60 A 30 30 0 1 1 60 10 Z" fill="#d4af37" />
+                </svg>
+                <h2 class="gold-text" style="font-size: 1.8rem; margin-bottom: 30px;">ایک خوبصورت مبارکباد آپ کے لیے</h2>
+                <button class="btn btn-primary" onclick="startCinematicReceiver(false)">
+                    ✨ پیغام کھولیں ✨
+                </button>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             SCREEN 4: CINEMATIC GREETING (Receiver Flow)
+             ========================================================= -->
+        <div id="screen-greeting" class="screen" style="padding-top: 10vh;">
+            
+            <div id="reveal-calligraphy" class="anim-element font-arabic">عید میلاد النبی ﷺ</div>
+            
+            <div id="reveal-sender" class="anim-element shimmer font-arabic">
+                <!-- SENDER NAME -->
+            </div>
+            <div id="reveal-ki-taraf-se" class="anim-element">کی طرف سے</div>
+
+            <div id="reveal-msg-1" class="anim-element">آپ کو اور آپ کے اہلِ خانہ کو</div>
+            <div id="reveal-msg-2" class="anim-element">عید میلاد النبی ﷺ کی</div>
+            <div id="reveal-msg-3" class="anim-element">دل کی گہرائیوں سے مبارکباد</div>
+
+            <div id="reveal-dua" class="anim-element">
+                🤲 اللہ تعالیٰ آپ کی زندگی کو رحمت، برکت، خوشیوں، سکون اور سلامتی سے بھر دے۔ آمین۔
+            </div>
+
+            <div id="reveal-footer" class="anim-element">محبت اور دعاؤں کے ساتھ ❤️</div>
+
+            <div id="greeting-actions" class="greeting-actions">
+                <button class="btn btn-primary" style="background: transparent; border: 2px solid var(--clr-gold); color: var(--clr-gold);" onclick="goToCreateOwn()">
+                    🎁 اپنی مبارکباد بنائیں
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        /* ==========================================================================
+           STATE & CONFIGURATION
+           ========================================================================== */
+        let SENDER_NAME = "";
+        let SHARE_URL = "";
+        let AUDIO_PLAYING = false;
+        let AUDIO_ELEMENT = document.getElementById('miladAudio');
+        let IS_RECEIVER = false;
+
+        /* ==========================================================================
+           INITIALIZATION & ROUTING
+           ========================================================================== */
+        window.onload = () => {
+            initBackgroundEffects();
+            
+            const params = new URLSearchParams(window.location.search);
+            const fromParam = params.get('from');
+
+            if (fromParam) {
+                // Receiver Flow
+                IS_RECEIVER = true;
+                SENDER_NAME = decodeURIComponent(fromParam).replace(/</g, "&lt;").replace(/>/g, "&gt;"); // XSS protect
+                if(SENDER_NAME.length > 40) SENDER_NAME = SENDER_NAME.substring(0, 40); // Max length limit
+                
+                document.getElementById('reveal-sender').innerHTML = SENDER_NAME;
+                
+                // Attempt to auto-play to see if browser blocks it
+                let playPromise = AUDIO_ELEMENT.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(_ => {
+                        // Autoplay worked!
+                        AUDIO_PLAYING = true;
+                        startCinematicTimeline();
+                    }).catch(error => {
+                        // Autoplay blocked by browser policy (Very common on mobile)
+                        goToScreen('screen-fallback');
+                    });
+                } else {
+                    goToScreen('screen-fallback');
+                }
+            } else {
+                // Creator Flow
+                goToScreen('screen-creator');
+            }
+        };
+
+        /* ==========================================================================
+           UI NAVIGATION
+           ========================================================================== */
+        function goToScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        /* ==========================================================================
+           CREATOR FUNCTIONS
+           ========================================================================== */
+        function generateGreeting() {
+            const input = document.getElementById('senderName').value.trim();
+            if (!input) {
+                showToast("براہ کرم اپنا نام درج کریں"); // Please enter your name
+                return;
+            }
+
+            SENDER_NAME = input;
+            
+            // Clean current URL and append parameter
+            const baseUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+            SHARE_URL = `${baseUrl}?from=${encodeURIComponent(SENDER_NAME)}`;
+
+            document.getElementById('preview-sender').textContent = SENDER_NAME;
+            goToScreen('screen-preview');
+        }
+
+        function getShareText() {
+            return `🌙 عید میلاد النبی ﷺ مبارک 🌙\n\nآپ کے لیے ایک خاص مبارکباد ہے۔\nاس خوبصورت پیغام کو کھولنے کے لیے نیچے دیا گیا لنک دیکھیں۔\n\n${SHARE_URL}`;
+        }
+
+        function shareWhatsApp() {
+            const text = encodeURIComponent(getShareText());
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        }
+
+        async function copyShareLink() {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'عید میلاد النبی ﷺ مبارک',
+                        text: 'آپ کے لیے ایک خاص مبارکباد ہے۔',
+                        url: SHARE_URL
+                    });
+                    return;
+                } catch (err) {
+                    // Fallback to copy
+                }
+            }
+            
+            // Fallback clipboard copy
+            navigator.clipboard.writeText(getShareText()).then(() => {
+                showToast("✓ لنک کاپی ہو گیا!");
+            }).catch(() => {
+                showToast("لنک کاپی کرنے میں مسئلہ ہوا۔");
+            });
+        }
+
+        function goToCreateOwn() {
+            // Soft reset to creator screen without reloading to keep audio playing if possible
+            window.history.pushState({}, document.title, window.location.pathname);
+            document.getElementById('senderName').value = '';
+            
+            // Hide cinematic elements
+            document.querySelectorAll('.anim-element').forEach(el => el.classList.remove('visible'));
+            document.getElementById('greeting-actions').classList.remove('visible');
+            
+            goToScreen('screen-creator');
+        }
+
+        /* ==========================================================================
+           CINEMATIC RECEIVER TIMELINE
+           ========================================================================== */
+        function startCinematicReceiver(isFromPreview = false) {
+            if (isFromPreview) {
+                document.getElementById('reveal-sender').textContent = SENDER_NAME;
+            }
+            goToScreen('screen-greeting');
+            
+            // Play Audio & Fade Volume In
+            if (!AUDIO_PLAYING) {
+                AUDIO_ELEMENT.volume = 0;
+                AUDIO_ELEMENT.play().then(() => {
+                    AUDIO_PLAYING = true;
+                    document.getElementById('audio-btn').style.display = 'flex';
+                    document.getElementById('audio-btn').innerText = '🔊';
+                    fadeAudioIn();
+                }).catch(e => console.log("Audio failed to play", e));
+            } else {
+                document.getElementById('audio-btn').style.display = 'flex';
+            }
+
+            startCinematicTimeline();
+        }
+
+        function startCinematicTimeline() {
+            // Stage 1 & 2: Background elements appear (Moon & Mosque)
+            setTimeout(() => {
+                document.getElementById('bg-moon').style.opacity = '1';
+                document.getElementById('bg-light').style.opacity = '1';
+            }, 500);
+
+            setTimeout(() => {
+                document.getElementById('bg-mosque').style.opacity = '0.8';
+                document.getElementById('bg-mosque').style.transform = 'translateY(0)';
+            }, 1500);
+
+            // Stage 3+: Text Reveals
+            const timeline = [
+                { id: 'reveal-calligraphy', delay: 3000 },
+                { id: 'reveal-sender', delay: 4500 },
+                { id: 'reveal-ki-taraf-se', delay: 5500 },
+                { id: 'reveal-msg-1', delay: 6500 },
+                { id: 'reveal-msg-2', delay: 7500 },
+                { id: 'reveal-msg-3', delay: 8500 },
+                { id: 'reveal-dua', delay: 9800 },
+                { id: 'reveal-footer', delay: 11000 },
+                { id: 'greeting-actions', delay: 12000 }
+            ];
+
+            timeline.forEach(step => {
+                setTimeout(() => {
+                    const el = document.getElementById(step.id);
+                    if(el) el.classList.add('visible');
+                    
+                    // Create a small particle burst when sender name appears
+                    if(step.id === 'reveal-sender') {
+                        createParticleBurst();
+                    }
+                }, step.delay);
+            });
+        }
+
+        /* ==========================================================================
+           AUDIO CONTROLS
+           ========================================================================== */
+        function fadeAudioIn() {
+            let vol = 0.0;
+            const fadeInterval = setInterval(() => {
+                if (vol < 0.7) {
+                    vol += 0.05;
+                    AUDIO_ELEMENT.volume = Math.min(vol, 0.7);
+                } else {
+                    clearInterval(fadeInterval);
+                }
+            }, 200);
+        }
+
+        function toggleAudio() {
+            const btn = document.getElementById('audio-btn');
+            if (AUDIO_PLAYING) {
+                AUDIO_ELEMENT.pause();
+                AUDIO_PLAYING = false;
+                btn.innerText = '🔇';
+            } else {
+                AUDIO_ELEMENT.play();
+                AUDIO_PLAYING = true;
+                btn.innerText = '🔊';
+            }
+        }
+
+        /* ==========================================================================
+           VISUAL EFFECTS (PARTICLES & STARS)
+           ========================================================================== */
+        function initBackgroundEffects() {
+            const container = document.getElementById('bg-container');
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReducedMotion) return;
+
+            // Generate Stars
+            for (let i = 0; i < 40; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 2 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 60 + 'vh'; // Keep stars in top 60%
+                star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+                star.style.animationDelay = (Math.random() * 2) + 's';
+                container.appendChild(star);
+            }
+
+            // Continuous Ambient Particles
+            setInterval(() => {
+                if (document.hidden) return; 
+                createParticle(container, null, null);
+            }, 1000);
+        }
+
+        function createParticle(container, x, y) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const size = Math.random() * 3 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            
+            // Random start pos or specific
+            particle.style.left = x ? x : (Math.random() * 100 + 'vw');
+            particle.style.bottom = y ? y : '-10px';
+            
+            container.appendChild(particle);
+
+            // Cleanup
+            setTimeout(() => {
+                if(particle.parentNode) particle.parentNode.removeChild(particle);
+            }, 8000);
+        }
+
+        function createParticleBurst() {
+            const container = document.getElementById('bg-container');
+            for(let i=0; i<15; i++) {
+                setTimeout(() => {
+                    // Create particles clustered towards the middle-top where name is
+                    createParticle(container, (20 + Math.random()*60) + 'vw', '40vh');
+                }, i * 50);
+            }
+        }
+
+        /* ==========================================================================
+           UTILITIES
+           ========================================================================== */
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        }
+    </script>
+</body>
+</html>
